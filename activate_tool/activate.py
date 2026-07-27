@@ -208,6 +208,11 @@ class PikPakActivator:
                 if response.status_code == 200:
                     result = response.json()
                     if result.get('status') == 'success':
+                        if 'error' in result and result['error'] == 'executor_not_found':
+                            logger.error(f"激活服务后端报告 Executor 接口 404: {result.get('message')}")
+                            return False
+
+                        # 原逻辑: 处理结果列表
                         results = result.get('results', [])
                         if results:
                             first_result = results[0]
